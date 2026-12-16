@@ -17,6 +17,10 @@ Why the original path is described as collapsed: development perplexity on the f
 
 Try the replacement route in the browser, no install: https://muhaamedkhaleed-poem-sonnet-generator-demo-app-kcltlr.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/poem-sonnet-generator-demo). It serves the pinned DistilGPT2 fine-tune from `docs/pretrained-pilot.md` with weights at https://huggingface.co/muhamedkhaleed/poem-distilgpt2-sonnet, not the BiLSTM in this repository. Expect old-English style, weak meaning and repetition.
 
+![The live demo generating a continuation from a Shakespeare line](docs/figures/poem-demo-output.png)
+
+Screenshot of the live app: prompt "Shall I compare thee to a summer's day?", 90 new tokens, temperature 0.8, seed 42.
+
 The app source is in [`demo/`](demo/) in this repository:
 
 ```sh
