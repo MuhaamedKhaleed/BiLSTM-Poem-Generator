@@ -9,6 +9,22 @@ Train a small BiLSTM on your own text lines and generate a greedy continuation. 
 - The original path's generation collapse persists under the full default architecture with checkpoint selection, measured on the already-exposed test slice (`docs/word-pilot-full.md`).
 - 29 offline tests, 97% statement coverage (forward shape, sparse loss, tiny synthetic epoch, Keras save/load, CLI generation). No poetry-quality evaluation has been done.
 
+![Development perplexity by epoch](docs/figures/poem-perplexity.png)
+
+Why the original path is described as collapsed: development perplexity on the full default architecture climbs epoch by epoch from the first checkpoint, and the greedy continuation repeats one word (`docs/word-pilot-full.json`).
+
+## Live demo
+
+Try the replacement route in the browser, no install: https://muhaamedkhaleed-poem-sonnet-generator-demo-app-kcltlr.streamlit.app/ (code: https://github.com/MuhaamedKhaleed/poem-sonnet-generator-demo). It serves the pinned DistilGPT2 fine-tune from `docs/pretrained-pilot.md` with weights at https://huggingface.co/muhamedkhaleed/poem-distilgpt2-sonnet, not the BiLSTM in this repository. Expect old-English style, weak meaning and repetition.
+
+The app source is in [`demo/`](demo/) in this repository:
+
+```sh
+python -m venv .venv && . .venv/bin/activate
+pip install -r demo/requirements.txt     # streamlit, torch, transformers
+streamlit run demo/app.py
+```
+
 ## Quickstart (fresh clone, about 1 minute)
 
 Needs Python 3.11 or 3.12 (locked wheels have no 3.13+ build), internet for the first install/downloads, ~2 GB free RAM.
